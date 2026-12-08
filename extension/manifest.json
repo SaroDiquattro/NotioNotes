@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "NotioNotes",
+  "version": "0.2.0",
+  "description": "Trasforma una pagina Notion in un PDF leggibile, con tabelle complete e formule, da annotare.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background/worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "NotioNotes: esporta questa pagina Notion in PDF",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; frame-src 'self' about:;"
+  }
+}

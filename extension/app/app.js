@@ -12,7 +12,7 @@ function suggestedTitle(title){
 }
 let mathStyles;
 function loadMathStyles(){
- return mathStyles ??= fetch(chrome.runtime.getURL('katex.css')).then(response=>{
+ return mathStyles ??= fetch(chrome.runtime.getURL('vendor/katex/katex.css')).then(response=>{
   if(!response.ok)throw Error('Stili delle formule non disponibili. Ricarica l’estensione.');
   return response.text();
  });
