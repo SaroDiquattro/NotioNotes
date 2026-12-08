@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Notion PDF — pagine leggibili",
+  "version": "0.1.3",
+  "description": "Avvia l’export HTML di Notion e prepara un PDF con tabelle complete.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Esporta questa pagina Notion in PDF"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; frame-src 'self' about:;"
+  }
+}

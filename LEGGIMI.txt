@@ -1,0 +1,67 @@
+NOTION PDF — VERSIONE 0.1.3
+
+INSTALLAZIONE (UNA VOLTA)
+1. Estrai lo ZIP Notion-PDF-estensione.zip in una cartella stabile.
+2. Apri chrome://extensions in Chrome.
+3. Attiva "Developer mode" (Modalità sviluppatore) in alto a destra.
+4. Premi "Load unpacked" (Carica estensione non pacchettizzata).
+5. Seleziona la cartella Notion-PDF che contiene manifest.json.
+6. Dal pulsante Estensioni di Chrome, fissa Notion PDF alla barra.
+Non serve installare Python, programmi o librerie aggiuntive.
+
+COME USARLA
+1. Apri una pagina Notion nel browser, con il tuo account già connesso.
+2. Premi l'icona dell'estensione.
+3. L'estensione prova ad aprire More > Export, scegliere HTML e avviare
+   l'esportazione. Non cambia il contenuto della pagina.
+4. Attendi il download. L'anteprima si apre in un'altra scheda.
+   - Se serve selezionare lo ZIP, il nome del file compare nell'anteprima.
+     "Mostra ZIP scaricato" lo individua in Esplora file. Selezionalo nel
+     campo "ZIP di Notion", senza estrarlo.
+5. Controlla l'anteprima: i valori iniziali sono 1400 px, pagine separate
+   e nero puro. Puoi scegliere anche 1200, 1600 o 1800 px, pagina continua
+   o colori originali.
+   Dimensione testo parte da 100% e ricorda la tua scelta su questo browser.
+   Per Samsung Notes puoi provare 1200 px e 115%. Le tabelle mantengono
+   la dimensione del testo originale.
+6. Premi Salva PDF e scegli "Save as PDF" (Salva come PDF).
+   Il nome suggerito deriva dal titolo della pagina Notion.
+   Scala 100%, intestazioni e piè di pagina disattivati.
+
+SE IL MENU NON VIENE RICONOSCIUTO
+Il percorso inglese atteso è ••• > More > Export > HTML.
+Apri manualmente More > Export e ripremi l'icona, oppure completa
+l'export HTML da Notion e seleziona lo ZIP nell'anteprima.
+Il file HTML non si apre con un doppio clic: app.html funziona solo come
+parte dell'estensione caricata in Chrome.
+
+DATI E PERMESSI
+- L'anteprima e la conversione vengono elaborate nel browser.
+- Non sono richieste password, token Notion o account aggiuntivi.
+- activeTab e scripting: per azionare il menu sulla scheda scelta.
+- downloads: per rilevare il download dell'export; non elimina file.
+- storage: per lo stato temporaneo dell'operazione, non per archiviare
+  le pagine nel cloud. Si azzera quando termina la sessione del browser.
+
+LIMITI DI QUESTA PRIMA VERSIONE
+- L'automazione del menu e il recupero automatico non sono ancora stati
+  verificati su una sessione Notion reale: richiedono una prova sul tuo PC.
+- Il parser ZIP è stato verificato sull'export HTML fornito in chat;
+  tutti gli otto file estratti corrispondono agli originali.
+- Il percorso del menu è stato verificato con una simulazione.
+- Notion può cambiare la propria interfaccia; l'automazione potrebbe
+  richiedere aggiornamenti. Non usa API private di Notion.
+- Avvia un export per volta. Disabilita l'inclusione delle sottopagine
+  quando vuoi esportare solo la pagina corrente.
+- La conversione è pensata per testo, formule, tabelle semplici e immagini.
+  Non garantisce riproduzione di video, embed o database interattivi.
+- Le pagine PDF hanno proporzioni A4, ma dimensioni personalizzate,
+  per mantenere il layout largo. Non sono fogli A4 fisici.
+- ZIP: massimo 150 MB compressi e 250 MB estratti, senza password o ZIP64.
+  I blob oltre 5 MB richiedono l'apertura manuale dello ZIP.
+- L'installazione tramite Carica estensione non pacchettizzata è per uso
+  personale. Non è una pubblicazione sul Chrome Web Store.
+
+RIMOZIONE
+Da chrome://extensions premi Rimuovi sulla scheda Notion PDF.
+

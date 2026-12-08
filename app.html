@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notion → PDF</title>
+<link rel="stylesheet" href="app.css">
+<header><h1>Notion → PDF</h1><p>Premi l’icona dell’estensione sulla pagina Notion per avviare l’export HTML. Puoi anche aprire qui uno ZIP già esportato. Il contenuto viene elaborato nel browser, senza caricamenti su un server.</p>
+<div class="controls"><label>ZIP di Notion<input id="zip" type="file" accept=".zip,application/zip"></label><button id="show-download" hidden>Mostra ZIP scaricato</button>
+<label>Oppure cartella estratta<input id="folder" type="file" webkitdirectory multiple></label>
+<label>2. Pagina<select id="pages" disabled><option>Seleziona una cartella</option></select></label>
+<label>Larghezza<select id="width"><option>1200</option><option selected>1400</option><option>1600</option><option>1800</option></select></label>
+<label>Formato<select id="layout"><option value="paged">Pagine separate</option><option value="continuous">Pagina continua</option></select></label>
+<label>Dimensione testo<select id="text-scale"><option value="100">100%</option><option value="110">110%</option><option value="115">115%</option><option value="120">120%</option><option value="130">130%</option></select></label>
+<label>Testo<select id="ink"><option value="black">Nero puro</option><option value="original">Colori originali</option></select></label>
+<button id="print" disabled>3. Salva PDF</button></div>
+<p id="status" role="status">Inizia selezionando la cartella che contiene il file HTML e le immagini.</p>
+<small>Nella stampa: Salva come PDF · scala 100% · intestazioni e piè di pagina disattivati. Le pagine conservano le proporzioni A4 ma hanno dimensioni personalizzate per mantenere il layout ampio.</small></header>
+<main id="stage"><p id="empty">L’anteprima apparirà qui. Pensato per le pagine Notion con testo, tabelle semplici, formule e immagini. Video e altri contenuti incorporati possono non essere disponibili nell’esportazione.</p><iframe id="preview" title="Anteprima della pagina" sandbox="allow-same-origin allow-modals" hidden></iframe></main>
+<script type="module" src="app.js"></script></html>
