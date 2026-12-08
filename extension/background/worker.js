@@ -1,10 +1,10 @@
 const isNotion=url=>{try{return /(^|\.)notion\.(so|com|site)$/.test(new URL(url).hostname)}catch{return false}};
 async function update(message){const {pending}=await chrome.storage.session.get('pending');if(pending)await chrome.storage.session.set({pending:{...pending,message}});}
 chrome.action.onClicked.addListener(async tab=>{
- if(!isNotion(tab.url)){await chrome.tabs.create({url:chrome.runtime.getURL('app.html')});return;}
- const preview=await chrome.tabs.create({url:chrome.runtime.getURL('app.html'),active:false});
+ if(!isNotion(tab.url)){await chrome.tabs.create({url:chrome.runtime.getURL('app/app.html')});return;}
+ const preview=await chrome.tabs.create({url:chrome.runtime.getURL('app/app.html'),active:false});
  await chrome.storage.session.set({pending:{tabId:tab.id,previewId:preview.id,started:Date.now(),message:'Preparazione dell’export HTML…'}});
- try{await chrome.scripting.executeScript({target:{tabId:tab.id},files:['export.js']});}
+ try{await chrome.scripting.executeScript({target:{tabId:tab.id},files:['content/export.js']});}
  catch(e){await update('Non riesco ad agire su questa scheda. Esporta in HTML e apri lo ZIP nell’anteprima.');await chrome.tabs.update(preview.id,{active:true});}
 });
 chrome.runtime.onMessage.addListener((msg,sender,respond)=>{

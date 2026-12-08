@@ -1,12 +1,13 @@
-NOTION PDF — VERSIONE 0.1.3
+NOTIONOTES — VERSIONE 0.2.0
 
 INSTALLAZIONE (UNA VOLTA)
-1. Estrai lo ZIP Notion-PDF-estensione.zip in una cartella stabile.
+1. Scarica la repository (Code > Download ZIP) ed estraila in una
+   cartella stabile.
 2. Apri chrome://extensions in Chrome.
 3. Attiva "Developer mode" (Modalità sviluppatore) in alto a destra.
 4. Premi "Load unpacked" (Carica estensione non pacchettizzata).
-5. Seleziona la cartella Notion-PDF che contiene manifest.json.
-6. Dal pulsante Estensioni di Chrome, fissa Notion PDF alla barra.
+5. Seleziona la cartella "extension", che contiene manifest.json.
+6. Dal pulsante Estensioni di Chrome, fissa NotioNotes alla barra.
 Non serve installare Python, programmi o librerie aggiuntive.
 
 COME USARLA
@@ -32,8 +33,8 @@ SE IL MENU NON VIENE RICONOSCIUTO
 Il percorso inglese atteso è ••• > More > Export > HTML.
 Apri manualmente More > Export e ripremi l'icona, oppure completa
 l'export HTML da Notion e seleziona lo ZIP nell'anteprima.
-Il file HTML non si apre con un doppio clic: app.html funziona solo come
-parte dell'estensione caricata in Chrome.
+Il file HTML non si apre con un doppio clic: extension/app/app.html
+funziona solo come parte dell'estensione caricata in Chrome.
 
 DATI E PERMESSI
 - L'anteprima e la conversione vengono elaborate nel browser.
@@ -62,6 +63,11 @@ LIMITI DI QUESTA PRIMA VERSIONE
 - L'installazione tramite Carica estensione non pacchettizzata è per uso
   personale. Non è una pubblicazione sul Chrome Web Store.
 
+NOVITÀ DELLA 0.2.0
+- Nuovo nome: NotioNotes, con icona propria nella barra di Chrome.
+- I file sono ordinati in cartelle: tutta l'estensione è in "extension".
+  Se avevi caricato la 0.1.3, rimuovila e carica la cartella "extension".
+
 RIMOZIONE
-Da chrome://extensions premi Rimuovi sulla scheda Notion PDF.
+Da chrome://extensions premi Rimuovi sulla scheda NotioNotes.
 

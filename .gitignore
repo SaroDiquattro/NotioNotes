@@ -4,7 +4,7 @@
 # PDF esportati
 *.pdf
 
-# Pagine HTML esportate da Notion (app.html fa parte dell'estensione)
+# Pagine HTML esportate da Notion (extension/app/app.html fa parte dell'estensione)
 *.html
 !app.html
 

@@ -1,4 +1,8 @@
-# Notion → PDF
+<p align="center">
+  <img src="docs/images/banner.jpg" alt="NotioNotes: dalle tue note Notion a un PDF su cui scrivere" width="100%">
+</p>
+
+# NotioNotes
 
 Estensione per Google Chrome (Manifest V3) che trasforma una pagina Notion in un PDF leggibile, con pagine larghe, tabelle complete e formule. È pensata per annotare il PDF comodamente, per esempio in Samsung Notes.
 
@@ -17,8 +21,8 @@ L'estensione avvia l'export HTML di Notion, legge lo ZIP scaricato e mostra un'a
 2. Apri `chrome://extensions` in Chrome.
 3. Attiva **Modalità sviluppatore** (Developer mode) in alto a destra.
 4. Premi **Carica estensione non pacchettizzata** (Load unpacked).
-5. Seleziona la cartella che contiene `manifest.json`.
-6. Dal pulsante Estensioni di Chrome, fissa **Notion PDF** alla barra.
+5. Seleziona la cartella `extension` (quella che contiene `manifest.json`).
+6. Dal pulsante Estensioni di Chrome, fissa **NotioNotes** alla barra.
 
 Non servono Python, programmi o librerie aggiuntive.
 
@@ -64,8 +68,23 @@ Per Samsung Notes un buon punto di partenza è 1200 px e 115%. Le tabelle manten
 
 ## Rimozione
 
-Da `chrome://extensions` premi **Rimuovi** sulla scheda Notion PDF.
+Da `chrome://extensions` premi **Rimuovi** sulla scheda NotioNotes.
+
+## Struttura della repository
+
+```
+extension/            cartella da caricare in Chrome
+  manifest.json
+  app/                anteprima (app.html, app.css, app.js, zip.js)
+  background/         service worker (worker.js)
+  content/            script che avvia l'export nella pagina Notion (export.js)
+  icons/              icone 16, 32, 48 e 128 px
+  vendor/katex/       stili e font KaTeX inclusi offline, con licenza
+docs/images/          immagini del README
+```
+
+Se aggiorni da una versione precedente alla 0.2.0, rimuovi la vecchia estensione da `chrome://extensions` e carica di nuovo la cartella `extension`.
 
 ## Licenza
 
-Distribuita con licenza [MIT](LICENSE). Include [KaTeX](https://katex.org/) (licenza MIT, vedi `LICENSE-KaTeX.txt`).
+Distribuita con licenza [MIT](LICENSE). Include [KaTeX](https://katex.org/) (licenza MIT, vedi [`extension/vendor/katex/LICENSE`](extension/vendor/katex/LICENSE)).
