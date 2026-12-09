@@ -17,6 +17,34 @@ function loadMathStyles(){
   return response.text();
  });
 }
+// Notion stores the code block language as a class, e.g. "language-Python" or "language-Plain Text".
+const codeAliases={'plain text':'',plaintext:'','notion formula':'','c++':'cpp','c#':'csharp','f#':'fsharp',shell:'bash',html:'markup',xml:'markup','objective-c':'objectivec','vb.net':'vbnet','visual basic':'visual-basic',webassembly:'wasm',mathematica:'wolfram',assembly:'nasm','llvm ir':'llvm','java/c/c++/c#':'clike'};
+function highlightCode(doc){
+ const prism=globalThis.Prism;let count=0;
+ for(const code of doc.querySelectorAll('pre > code')){
+  const name=((code.getAttribute('class')||'').match(/(?:^|\s)language-(.+)$/i)?.[1]||'').trim().toLowerCase();
+  const id=codeAliases[name]??name.replace(/\s+/g,'-');
+  const grammar=id&&prism?.languages[id];
+  if(!grammar)continue;
+  code.innerHTML=prism.highlight(code.textContent,grammar,id);count++;
+ }
+ return count;
+}
+const codeStyles=`
+ :not(pre)>code{font-family:"SFMono-Regular",Menlo,Consolas,"PT Mono","Liberation Mono",Courier,monospace;color:#eb5757;background:rgba(135,131,120,.15);border-radius:4px;padding:.2em .4em;font-size:85%;line-height:normal}
+ pre:has(>code){background:#f7f6f3;color:#37352f;border-radius:4px;padding:1.6em 2em;font-size:.875em;line-height:1.5;tab-size:4}
+ pre>code{background:none!important;padding:0!important;font-size:100%!important;color:inherit;font-family:"SFMono-Regular",Menlo,Consolas,"PT Mono","Liberation Mono",Courier,monospace}
+ pre,code{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ pre .token.comment,pre .token.prolog,pre .token.doctype,pre .token.cdata{color:#708090}
+ pre .token.punctuation{color:#999}
+ pre .token.namespace{opacity:.7}
+ pre .token.property,pre .token.tag,pre .token.boolean,pre .token.number,pre .token.constant,pre .token.symbol,pre .token.deleted{color:#905}
+ pre .token.selector,pre .token.attr-name,pre .token.string,pre .token.char,pre .token.builtin,pre .token.inserted{color:#690}
+ pre .token.operator,pre .token.entity,pre .token.url{color:#9a6e3a}
+ pre .token.atrule,pre .token.attr-value,pre .token.keyword{color:#07a}
+ pre .token.function,pre .token.class-name{color:#dd4a68}
+ pre .token.regex,pre .token.important,pre .token.variable{color:#e90}
+ pre .token.important,pre .token.bold{font-weight:bold}pre .token.italic{font-style:italic}`;
 const normalize=p=>{const out=[];for(const x of p.split('/')){if(x==='..')out.pop();else if(x&&x!=='.')out.push(x)}return out.join('/')};
 const dataURL=file=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});
 async function populate(input){
@@ -44,6 +72,7 @@ async function loadPage(){
   style.textContent=await loadMathStyles();
   doc.head.appendChild(style);
  }
+ const highlighted=highlightCode(doc);
  for(const e of doc.querySelectorAll('*'))for(const a of [...e.attributes])if(/^on/i.test(a.name)||a.name==='srcdoc')e.removeAttribute(a.name);
  // Exported HTML contains inline formatting and formulas; retain those styles.
  let missing=0;
@@ -71,7 +100,7 @@ async function loadPage(){
  baseFontSize=parseFloat(frameDoc.defaultView.getComputedStyle(frameDoc.body).fontSize)||16;
  document.title=suggestedTitle(pageTitle);
  ready=true;update();$('print').disabled=false;$('show-download').hidden=true;
- $('status').textContent='Pagina pronta · '+frameDoc.images.length+' immagini incorporate'+(missing?' · '+missing+' immagini non presenti nello ZIP':'')+'. Controlla l’anteprima, poi salva il PDF.';
+ $('status').textContent='Pagina pronta · '+frameDoc.images.length+' immagini incorporate'+(highlighted?' · '+highlighted+(highlighted===1?' blocco':' blocchi')+' di codice colorati':'')+(missing?' · '+missing+' immagini non presenti nello ZIP':'')+'. Controlla l’anteprima, poi salva il PDF.';
  }catch(e){$('status').textContent='Non riesco a leggere questa pagina: '+e.message}
 }
 function update(){
@@ -87,7 +116,8 @@ function update(){
  img{height:auto;max-width:100%}
  .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:0.15em}
  pre{white-space:pre-wrap;overflow-wrap:anywhere}
- ${$('ink').value==='black'?'body,body *{color:#000!important}':''}
+ ${codeStyles}
+ ${$('ink').value==='black'?'body,body *:not(code,code *){color:#000!important}':''}
  @media print{body{margin:0!important}img{max-height:none}figure{break-inside:auto;page-break-inside:auto}
  html.paged body{width:${w-120}px;padding:0}
  html.paged .column-list,html.paged figure,html.paged tr{break-inside:avoid;page-break-inside:avoid}

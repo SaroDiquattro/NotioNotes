@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "NotioNotes",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Trasforma una pagina Notion in un PDF leggibile, con tabelle complete e formule, da annotare.",
   "icons": {
     "16": "icons/icon-16.png",

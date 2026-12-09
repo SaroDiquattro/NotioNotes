@@ -1,4 +1,4 @@
-NOTIONOTES — VERSIONE 0.2.0
+NOTIONOTES — VERSIONE 0.3.0
 
 INSTALLAZIONE (UNA VOLTA)
 1. Scarica la repository (Code > Download ZIP) ed estraila in una
@@ -25,6 +25,8 @@ COME USARLA
    Dimensione testo parte da 100% e ricorda la tua scelta su questo browser.
    Per Samsung Notes puoi provare 1200 px e 115%. Le tabelle mantengono
    la dimensione del testo originale.
+   Il codice resta colorato anche con Nero puro: codice inline rosso-arancio
+   su sfondo grigio, blocchi di codice colorati in base al linguaggio.
 6. Premi Salva PDF e scegli "Save as PDF" (Salva come PDF).
    Il nome suggerito deriva dal titolo della pagina Notion.
    Scala 100%, intestazioni e piè di pagina disattivati.
@@ -62,6 +64,15 @@ LIMITI DI QUESTA PRIMA VERSIONE
   I blob oltre 5 MB richiedono l'apertura manuale dello ZIP.
 - L'installazione tramite Carica estensione non pacchettizzata è per uso
   personale. Non è una pubblicazione sul Chrome Web Store.
+
+NOVITÀ DELLA 0.3.0
+- Codice colorato come su Notion: il codice inline (CTRL+E) è rosso-arancio
+  su sfondo grigio; i blocchi di codice sono colorati in base al linguaggio
+  scelto su Notion (Python, C++, Java, SQL, JavaScript e molti altri).
+  La colorazione usa Prism, incluso nell'estensione: nessuna richiesta
+  esterna e nessun nuovo permesso.
+- I colori del codice restano anche con l'opzione Nero puro e nel PDF.
+- I blocchi di codice seguono la Dimensione testo scelta.
 
 NOVITÀ DELLA 0.2.0
 - Nuovo nome: NotioNotes, con icona propria nella barra di Chrome.
