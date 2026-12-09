@@ -156,21 +156,74 @@ async function openZip(buffer){
  try { await populate(await readZip(buffer)); }catch(e){$('status').textContent=e.message;}
 }
 $('zip').onchange=async()=>{const f=$('zip').files[0];if(f)await openZip(await f.arrayBuffer());};
+// File picker that opens directly in the Downloads folder (Chrome desktop).
+if(globalThis.showOpenFilePicker){
+ $('pick-download').hidden=false;
+ $('pick-download').onclick=async()=>{
+  try{
+   const [handle]=await showOpenFilePicker({id:'notion-zip',startIn:'downloads',types:[{description:'ZIP di Notion',accept:{'application/zip':['.zip']}}]});
+   await openZip(await (await handle.getFile()).arrayBuffer());
+  }catch(e){if(e.name!=='AbortError')$('status').textContent=e.message;}
+ };
+}
+
+// Export downloads are re-read from Notion's file server (the same signed link Chrome just used).
+// Only these hosts are allowed, and only after the user grants the optional permission once.
+const FILE_HOSTS=['file.notion.com','file.notion.so'];
+const MAX_ZIP=150*1024*1024;
 const previewTabId=chrome.tabs?.getCurrent ? (await chrome.tabs.getCurrent())?.id : undefined;
-let downloadId;
-async function refresh(){
- const {pending}=await chrome.storage.session.get('pending');
- downloadId=pending?.previewId===previewTabId&&pending?.downloadName ? pending.downloadId : undefined;
- $('show-download').hidden=downloadId===undefined || ready;
- if(!pending||pending.previewId!==previewTabId)return;
- if(pending.message&&!ready)$('status').textContent=pending.message;
- if(pending.payload&&!ready){
-   await chrome.storage.session.set({pending:{...pending,payload:null}});
-   const raw=atob(pending.payload);await openZip(Uint8Array.from(raw,c=>c.charCodeAt(0)).buffer);
+let current, opening=null, triedId;
+const originOf=url=>{try{const u=new URL(url);return u.protocol==='https:'&&FILE_HOSTS.includes(u.hostname)?u.origin+'/*':null}catch{return null}};
+async function fetchZip(info){
+ const origin=originOf(info.url);
+ if(!origin){$('status').textContent=`ZIP scaricato: ${info.name}. Aprilo con “Scegli da Download”.`;return;}
+ if(!await chrome.permissions.contains({origins:[origin]})){
+  $('allow').hidden=false;
+  $('status').textContent=`ZIP scaricato: ${info.name}. Premi “Apri automaticamente” per consentire all’estensione di rileggerlo da Notion (lo chiede una volta sola).`;
+  return;
+ }
+ $('allow').hidden=true;
+ $('status').textContent=`Apertura di ${info.name}…`;
+ try{
+  const response=await fetch(info.url,{credentials:'include'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  if(Number(response.headers.get('content-length'))>MAX_ZIP)throw Error('ZIP troppo grande (limite 150 MB).');
+  await openZip(await response.arrayBuffer());
+ }catch(e){
+  $('status').textContent=`Non riesco a riaprire ${info.name} da Notion (${e.message}). Aprilo con “Scegli da Download”.`;
  }
 }
-$('show-download').onclick=()=>{
- if(downloadId!==undefined)chrome.downloads.show(downloadId);
+function open(info){opening=info;triedId=info.id;return fetchZip(info);}
+$('allow').onclick=async()=>{
+ const origin=opening&&originOf(opening.url);
+ if(origin&&await chrome.permissions.request({origins:[origin]}))await fetchZip(opening);
 };
-chrome.storage.onChanged.addListener((changes,area)=>{if(area==='session'&&changes.pending)refresh();});
+$('choices').onchange=()=>{const info=current?.choices.find(c=>String(c.id)===$('choices').value);if(info)open(info);};
+async function refresh(){
+ const {exports={}}=await chrome.storage.session.get('exports');
+ current=exports[previewTabId];
+ const e=current;
+ $('show-download').hidden=!e?.chosen||ready;
+ if(!e)return;
+ if(e.message&&!ready&&!opening)$('status').textContent=e.message;
+ // More than one export ZIP (or only ZIPs not named like an export): let the user pick instead of guessing.
+ const ambiguous=e.choices.filter(c=>c.export).length>1||(e.choices.length&&!e.chosen);
+ $('choices-label').hidden=!ambiguous;
+ if(ambiguous){
+  const options=e.choices.map(c=>new Option(`${c.name} · ${new Date(c.time).toLocaleTimeString('it-IT')}`,c.id));
+  $('choices').replaceChildren(new Option('Scegli lo ZIP…',''),...options);
+  if(opening)$('choices').value=String(opening.id);
+ }
+ if(e.payload&&!ready&&triedId!==e.chosen?.id){
+  const raw=atob(e.payload);opening=e.chosen;triedId=e.chosen?.id;
+  await openZip(Uint8Array.from(raw,c=>c.charCodeAt(0)).buffer);
+  return;
+ }
+ if(e.chosen&&triedId!==e.chosen.id&&!ready&&!e.chosen.url.startsWith('blob:'))await open(e.chosen);
+}
+$('show-download').onclick=()=>{
+ const id=(opening||current?.chosen)?.id;
+ if(id!==undefined)chrome.downloads.show(id);
+};
+chrome.storage.onChanged.addListener((changes,area)=>{if(area==='session'&&changes.exports)refresh();});
 refresh();

@@ -11,7 +11,7 @@ L'estensione avvia l'export HTML di Notion, legge lo ZIP scaricato e mostra un'a
 ## Cosa fa
 
 - Apre il menu di Notion (••• > Export) e avvia l'esportazione in HTML, senza modificare la pagina.
-- Rileva lo ZIP scaricato e apre un'anteprima in una nuova scheda.
+- Riconosce lo ZIP dell'export tra gli altri download e lo apre da solo nell'anteprima, in una nuova scheda.
 - Mostra formule (KaTeX incluso offline), immagini e tabelle.
 - Colora il codice come su Notion: il codice inline è rosso-arancio su sfondo grigio e i blocchi di codice sono evidenziati in base al linguaggio (Prism incluso offline).
 - Usa il titolo della pagina Notion come titolo e nome suggerito del PDF.
@@ -32,8 +32,10 @@ Non servono Python, programmi o librerie aggiuntive.
 1. Apri una pagina Notion nel browser, con il tuo account già connesso.
 2. Premi l'icona dell'estensione.
 3. L'estensione apre More > Export, sceglie HTML e avvia l'esportazione.
-4. Attendi il download: l'anteprima si apre in un'altra scheda.
-   Se serve selezionare lo ZIP a mano, il nome del file compare nell'anteprima e **Mostra ZIP scaricato** lo individua in Esplora file. Selezionalo nel campo "ZIP di Notion", senza estrarlo.
+4. Attendi il download: l'anteprima si apre in un'altra scheda e carica lo ZIP da sola.
+   La prima volta premi **Apri automaticamente** e consenti l'accesso a `file.notion.com`: Chrome lo chiede una volta sola.
+   Se finiscono più download insieme, l'estensione prende solo lo ZIP dell'export avviato da quella pagina; se resta un dubbio, ti mostra l'elenco **ZIP trovati** e scegli tu.
+   Se qualcosa non va, **Scegli da Download** apre il selettore direttamente sulla cartella Download (puoi anche usare il campo "ZIP di Notion", senza estrarre lo ZIP).
 5. Regola l'anteprima (vedi le opzioni sotto).
 6. Premi **Salva PDF** e scegli **Salva come PDF**, con scala 100% e intestazioni e piè di pagina disattivati.
 
@@ -58,15 +60,16 @@ Il codice resta colorato anche con **Nero puro**: il nero vale per il testo norm
 - Non servono password, token Notion o account aggiuntivi, e non usa API private di Notion.
 - `activeTab` e `scripting`: per azionare il menu sulla scheda scelta.
 - `downloads`: per rilevare il download dell'export (non elimina file).
+- `file.notion.com` (facoltativo, chiesto al primo uso): per rileggere lo ZIP appena scaricato dallo stesso link di Notion e aprirlo da solo. Il file va solo da Notion al tuo browser. Se lo rifiuti, apri lo ZIP a mano.
 - `storage`: per lo stato temporaneo dell'operazione, che si azzera alla chiusura del browser.
 
 ## Limiti
 
 - Notion può cambiare la propria interfaccia: l'automazione del menu potrebbe richiedere aggiornamenti.
-- Avvia un export per volta. Disattiva l'inclusione delle sottopagine se vuoi solo la pagina corrente.
+- Puoi avviare export da più schede Notion: ogni anteprima riceve il proprio ZIP. Disattiva l'inclusione delle sottopagine se vuoi solo la pagina corrente.
 - Pensata per testo, formule, tabelle semplici e immagini. Video, embed e database interattivi possono non essere riprodotti.
 - Le pagine PDF hanno proporzioni A4 ma dimensioni personalizzate, per mantenere il layout largo.
-- ZIP: massimo 150 MB compressi e 250 MB estratti, senza password o ZIP64. Oltre 5 MB lo ZIP va aperto manualmente nell'anteprima.
+- ZIP: massimo 150 MB compressi e 250 MB estratti, senza password o ZIP64.
 - L'installazione tramite "Carica estensione non pacchettizzata" è per uso personale: l'estensione non è pubblicata sul Chrome Web Store.
 
 ## Rimozione
