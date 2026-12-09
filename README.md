@@ -13,6 +13,7 @@ L'estensione avvia l'export HTML di Notion, legge lo ZIP scaricato e mostra un'a
 - Apre il menu di Notion (••• > Export) e avvia l'esportazione in HTML, senza modificare la pagina.
 - Rileva lo ZIP scaricato e apre un'anteprima in una nuova scheda.
 - Mostra formule (KaTeX incluso offline), immagini e tabelle.
+- Colora il codice come su Notion: il codice inline è rosso-arancio su sfondo grigio e i blocchi di codice sono evidenziati in base al linguaggio (Prism incluso offline).
 - Usa il titolo della pagina Notion come titolo e nome suggerito del PDF.
 
 ## Installazione
@@ -49,6 +50,8 @@ Se il menu non viene riconosciuto (il percorso atteso è in inglese: ••• >
 
 Per Samsung Notes un buon punto di partenza è 1200 px e 115%. Le tabelle mantengono la dimensione del testo originale.
 
+Il codice resta colorato anche con **Nero puro**: il nero vale per il testo normale, mentre il codice inline e i blocchi di codice mantengono i colori di Notion e lo sfondo grigio anche nel PDF.
+
 ## Dati e permessi
 
 - Anteprima e conversione avvengono interamente nel browser.
@@ -80,6 +83,7 @@ extension/            cartella da caricare in Chrome
   content/            script che avvia l'export nella pagina Notion (export.js)
   icons/              icone 16, 32, 48 e 128 px
   vendor/katex/       stili e font KaTeX inclusi offline, con licenza
+  vendor/prism/       Prism per colorare i blocchi di codice, incluso offline, con licenza
 docs/images/          immagini del README
 ```
 
@@ -87,4 +91,4 @@ Se aggiorni da una versione precedente alla 0.2.0, rimuovi la vecchia estensione
 
 ## Licenza
 
-Distribuita con licenza [MIT](LICENSE). Include [KaTeX](https://katex.org/) (licenza MIT, vedi [`extension/vendor/katex/LICENSE`](extension/vendor/katex/LICENSE)).
+Distribuita con licenza [MIT](LICENSE). Include [KaTeX](https://katex.org/) (licenza MIT, vedi [`extension/vendor/katex/LICENSE`](extension/vendor/katex/LICENSE)) e [Prism](https://prismjs.com/) 1.30.0 (licenza MIT, vedi [`extension/vendor/prism/LICENSE`](extension/vendor/prism/LICENSE)).
