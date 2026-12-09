@@ -4,7 +4,8 @@
 <link rel="icon" href="../icons/icon-32.png">
 <link rel="stylesheet" href="app.css">
 <header><h1>NotioNotes</h1><p>Premi l’icona dell’estensione sulla pagina Notion per avviare l’export HTML. Puoi anche aprire qui uno ZIP già esportato. Il contenuto viene elaborato nel browser, senza caricamenti su un server.</p>
-<div class="controls"><label>ZIP di Notion<input id="zip" type="file" accept=".zip,application/zip"></label><button id="show-download" hidden>Mostra ZIP scaricato</button>
+<div class="controls"><label>ZIP di Notion<input id="zip" type="file" accept=".zip,application/zip"></label><button id="allow" hidden>Apri automaticamente</button><button id="pick-download" hidden>Scegli da Download</button><button id="show-download" hidden>Mostra ZIP scaricato</button>
+<label id="choices-label" hidden>ZIP trovati<select id="choices"></select></label>
 <label>Oppure cartella estratta<input id="folder" type="file" webkitdirectory multiple></label>
 <label>2. Pagina<select id="pages" disabled><option>Seleziona una cartella</option></select></label>
 <label>Larghezza<select id="width"><option>1200</option><option selected>1400</option><option>1600</option><option>1800</option></select></label>

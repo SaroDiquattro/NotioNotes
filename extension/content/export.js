@@ -34,6 +34,6 @@
   return [...scope.querySelectorAll('button,[role=button]')].filter(visible).filter(e=>/^Export$/i.test(label(e))).at(-1);
  });
  if(!submit)throw Error('Premi Export nel dialogo Notion. L’anteprima è pronta a ricevere lo ZIP.');
- submit.click();await status('Notion sta preparando lo ZIP. Attendi il download; se necessario aprilo nell’anteprima.');
+ submit.click();await chrome.runtime.sendMessage({kind:'status',clicked:true,message:'Notion sta preparando lo ZIP. Attendi il download: l’anteprima lo aprirà da sola.'});
  }catch(e){await chrome.runtime.sendMessage({kind:'status',message:e.message,focus:true});}
 })();
