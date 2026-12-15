@@ -106,13 +106,17 @@ async function loadPage(){
 function update(){
  if(!ready)return;
  const w=Number($('width').value),doc=$('preview').contentDocument;
- const scale=Number(textScale.value)/100;
+ const scale=Number(textScale.value)/100,fit=$('columns').value==='fit';
  $('preview').style.width=w+'px';
  doc.getElementById('export-overrides').textContent=`
  html{background:white}body{width:${w}px;max-width:none!important;margin:0!important;padding:48px 60px;box-sizing:border-box;background:white}
  ${scale===1?'':`body{font-size:${baseFontSize*scale}px}:where(table){font-size:${baseFontSize}px}`}
  .column-list{align-items:flex-start}.column{overflow:visible}
- .simple-table{width:100%;table-layout:fixed}.simple-table th,.simple-table td{min-width:0!important;width:auto!important;overflow-wrap:anywhere}
+ ${fit?`table.simple-table,table.collection-content{width:auto!important;max-width:100%;table-layout:auto!important}
+ :is(.simple-table,.collection-content) col{width:auto!important}
+ :is(.simple-table,.collection-content) :is(th,td){width:auto!important;min-width:0!important;max-width:none!important;overflow-wrap:break-word}
+ :is(.simple-table,.collection-content) .nn-break,:is(.simple-table,.collection-content).nn-tight :is(th,td){overflow-wrap:anywhere}`
+ :`.simple-table{width:100%;table-layout:fixed}.simple-table th,.simple-table td{min-width:0!important;width:auto!important;overflow-wrap:anywhere}`}
  img{height:auto;max-width:100%}
  .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:0.15em}
  pre{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -125,19 +129,30 @@ function update(){
  html.paged p{orphans:3;widows:3}html.paged thead{display:table-header-group}}
  `;
  const paged=$('layout').value==='paged';doc.documentElement.classList.toggle('paged',paged);
+ // Fit mode keeps words whole. If a table is wider than the page, break only very long words
+ // (links, identifiers); if that is not enough, let every cell of that table break words.
+ for(const table of doc.querySelectorAll('table.simple-table,table.collection-content')){
+  table.classList.remove('nn-tight');table.querySelectorAll('.nn-break').forEach(cell=>cell.classList.remove('nn-break'));
+  if(!fit)continue;
+  const overflows=()=>table.getBoundingClientRect().width>table.parentElement.clientWidth+1;
+  if(!overflows())continue;
+  for(const cell of table.querySelectorAll('th,td'))if(/\S{30,}/.test(cell.textContent))cell.classList.add('nn-break');
+  if(overflows())table.classList.add('nn-tight');
+ }
  const h=Math.ceil(doc.body.getBoundingClientRect().height)+4;
  doc.getElementById('export-pagination').textContent=paged?`@page{size:${w}px ${Math.round(w*297/210)}px;margin:48px 60px}`:`@page{size:${w}px ${h}px;margin:0}`;
 }
 $('folder').onchange=()=>populate(new Map([...$('folder').files].map(f=>[f.webkitRelativePath,f])));
 $('pages').onchange=loadPage;
-for(const id of ['width','layout','ink'])$(id).onchange=update;
+for(const id of ['width','layout','columns','ink'])$(id).onchange=update;
 let scaleChanged=false;
+// New key from 0.5.0 so the new 120% default replaces the size remembered by older versions.
 textScale.onchange=()=>{
  scaleChanged=true;
  update();
- chrome.storage.local.set({textScale:textScale.value}).catch(()=>{});
+ chrome.storage.local.set({textScaleV2:textScale.value}).catch(()=>{});
 };
-chrome.storage.local.get('textScale').then(({textScale:saved})=>{
+chrome.storage.local.get('textScaleV2').then(({textScaleV2:saved})=>{
  if(!scaleChanged&&[...textScale.options].some(option=>option.value===saved)){
   textScale.value=saved;
   update();
