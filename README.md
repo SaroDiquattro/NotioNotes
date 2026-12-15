@@ -13,6 +13,7 @@ L'estensione avvia l'export HTML di Notion, legge lo ZIP scaricato e mostra un'a
 - Apre il menu di Notion (••• > Export) e avvia l'esportazione in HTML, senza modificare la pagina.
 - Riconosce lo ZIP dell'export tra gli altri download e lo apre da solo nell'anteprima, in una nuova scheda.
 - Mostra formule (KaTeX incluso offline), immagini e tabelle.
+- Adatta la larghezza delle colonne delle tabelle al loro contenuto, come il doppio clic su "adatta colonna" in Notion: le colonne strette restano strette e il testo va a capo solo se la tabella supera la larghezza della pagina.
 - Colora il codice come su Notion: il codice inline è rosso-arancio su sfondo grigio e i blocchi di codice sono evidenziati in base al linguaggio (Prism incluso offline).
 - Usa il titolo della pagina Notion come titolo e nome suggerito del PDF.
 
@@ -45,12 +46,15 @@ Se il menu non viene riconosciuto (il percorso atteso è in inglese: ••• >
 
 | Opzione | Valori |
 |---|---|
-| Larghezza | 1200, 1400 (predefinita), 1600, 1800 px |
+| Larghezza | 1200 (predefinita), 1400, 1600, 1800 px |
 | Formato | Pagine separate (predefinito) o pagina continua |
-| Dimensione testo | 100%, 110%, 115%, 120%, 130% (la scelta viene ricordata) |
+| Dimensione testo | 100%, 110%, 115%, 120% (predefinita), 130% (la scelta viene ricordata) |
+| Colonne tabelle | Adattate al contenuto (predefinito) o larghezza uguale per tutte le colonne |
 | Testo | Nero puro (predefinito) o colori originali |
 
-Per Samsung Notes un buon punto di partenza è 1200 px e 115%. Le tabelle mantengono la dimensione del testo originale.
+I valori predefiniti (1200 px, 120%, pagine separate) sono pensati per Samsung Notes. Le tabelle mantengono la dimensione del testo originale.
+
+Con **Adattate al contenuto** le parole restano intere; solo se una tabella non entra nella pagina vengono spezzate le parole molto lunghe, come i link.
 
 Il codice resta colorato anche con **Nero puro**: il nero vale per il testo normale, mentre il codice inline e i blocchi di codice mantengono i colori di Notion e lo sfondo grigio anche nel PDF.
 
