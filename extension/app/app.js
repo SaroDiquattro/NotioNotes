@@ -2,7 +2,7 @@ import {readZip} from './zip.js';
 
 const $=id=>document.getElementById(id);
 let files=new Map(), ready=false, generation=0;
-let baseFontSize=16;
+let baseFontSize=16, rootFontSize=16;
 const defaultTitle=document.title;
 const textScale=$('text-scale');
 function suggestedTitle(title){
@@ -45,6 +45,14 @@ const codeStyles=`
  pre .token.function,pre .token.class-name{color:#dd4a68}
  pre .token.regex,pre .token.important,pre .token.variable{color:#e90}
  pre .token.important,pre .token.bold{font-weight:bold}pre .token.italic{font-style:italic}`;
+// Notion's export CSS sizes h1-h3 in rem, so they ignored "Dimensione testo", and has no rule
+// for h4, so a Heading 4 came out as plain bold body text. Keep Notion's sizes, scale them with the
+// text, and give h4 its own size (18px at 16px, as in the app), always above the body text.
+const headingStyles=(rem,scale,text)=>`
+ .page-title{font-size:${2.5*rem*scale}px}
+ h1:not(.page-title){font-size:${1.875*rem*scale}px}h2{font-size:${1.5*rem*scale}px}h3{font-size:${1.25*rem*scale}px}
+ h4{font-size:${Math.max(1.125*rem*scale,1.125*text)}px;font-weight:600;line-height:1.3;letter-spacing:-0.01em;margin-top:1em;margin-bottom:0}
+ summary :is(h1,h2,h3,h4){margin-top:0}`;
 const normalize=p=>{const out=[];for(const x of p.split('/')){if(x==='..')out.pop();else if(x&&x!=='.')out.push(x)}return out.join('/')};
 const dataURL=file=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});
 async function populate(input){
@@ -98,6 +106,7 @@ async function loadPage(){
  await Promise.all([...frameDoc.images].map(i=>i.decode().catch(()=>{})));
  if(token!==generation)return;
  baseFontSize=parseFloat(frameDoc.defaultView.getComputedStyle(frameDoc.body).fontSize)||16;
+ rootFontSize=parseFloat(frameDoc.defaultView.getComputedStyle(frameDoc.documentElement).fontSize)||16;
  document.title=suggestedTitle(pageTitle);
  ready=true;update();$('print').disabled=false;$('show-download').hidden=true;
  $('status').textContent='Pagina pronta · '+frameDoc.images.length+' immagini incorporate'+(highlighted?' · '+highlighted+(highlighted===1?' blocco':' blocchi')+' di codice colorati':'')+(missing?' · '+missing+' immagini non presenti nello ZIP':'')+'. Controlla l’anteprima, poi salva il PDF.';
@@ -111,6 +120,7 @@ function update(){
  doc.getElementById('export-overrides').textContent=`
  html{background:white}body{width:${w}px;max-width:none!important;margin:0!important;padding:48px 60px;box-sizing:border-box;background:white}
  ${scale===1?'':`body{font-size:${baseFontSize*scale}px}:where(table){font-size:${baseFontSize}px}`}
+ ${headingStyles(rootFontSize,scale,baseFontSize*scale)}
  .column-list{align-items:flex-start}.column{overflow:visible}
  ${fit?`table.simple-table,table.collection-content{width:auto!important;max-width:100%;table-layout:auto!important}
  :is(.simple-table,.collection-content) col{width:auto!important}
@@ -125,7 +135,7 @@ function update(){
  @media print{body{margin:0!important}img{max-height:none}figure{break-inside:auto;page-break-inside:auto}
  html.paged body{width:${w-120}px;padding:0}
  html.paged .column-list,html.paged figure,html.paged tr{break-inside:avoid;page-break-inside:avoid}
- html.paged h1,html.paged h2,html.paged h3{break-after:avoid;page-break-after:avoid}
+ html.paged :is(h1,h2,h3,h4){break-after:avoid;page-break-after:avoid}
  html.paged p{orphans:3;widows:3}html.paged thead{display:table-header-group}}
  `;
  const paged=$('layout').value==='paged';doc.documentElement.classList.toggle('paged',paged);
