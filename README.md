@@ -56,6 +56,8 @@ I valori predefiniti (1200 px, 120%, pagine separate) sono pensati per Samsung N
 
 La dimensione del testo vale anche per i titoli, che restano sempre più grandi del testo. Anche i titoli di livello 4 (`####`) hanno una dimensione propria, tra il titolo 3 e il testo normale, invece di sembrare testo in grassetto.
 
+Nel formato a pagine separate un titolo, anche a scomparsa (toggle), resta sulla stessa pagina del contenuto che lo segue, e la frase che introduce una tabella resta con la tabella. Le formule nel testo non vanno a capo staccandosi dalla parentesi o dalla punteggiatura vicina; solo quelle molto lunghe possono ancora andare a capo.
+
 Con **Adattate al contenuto** le parole restano intere; solo se una tabella non entra nella pagina vengono spezzate le parole molto lunghe, come i link.
 
 Il codice resta colorato anche con **Nero puro**: il nero vale per il testo normale, mentre il codice inline e i blocchi di codice mantengono i colori di Notion e lo sfondo grigio anche nel PDF.

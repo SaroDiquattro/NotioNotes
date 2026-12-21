@@ -53,6 +53,32 @@ const headingStyles=(rem,scale,text)=>`
  h1:not(.page-title){font-size:${1.875*rem*scale}px}h2{font-size:${1.5*rem*scale}px}h3{font-size:${1.25*rem*scale}px}
  h4{font-size:${Math.max(1.125*rem*scale,1.125*text)}px;font-weight:600;line-height:1.3;letter-spacing:-0.01em;margin-top:1em;margin-bottom:0}
  summary :is(h1,h2,h3,h4){margin-top:0}`;
+// A line could break between an inline formula and the punctuation or word touching it
+// ("(N = 16" + ")" on the next line). Wrap each formula with the characters glued to it.
+function glueInlineMath(doc){
+ const tokens=[...doc.querySelectorAll('.notion-text-equation-token, .katex')].filter(e=>
+  !e.closest('.katex-display, figure.equation')&&!e.parentElement.closest('.notion-text-equation-token, .katex'));
+ for(const token of tokens){
+  const glue=doc.createElement('span');glue.className='nn-math';
+  token.replaceWith(glue);glue.appendChild(token);
+  const before=glue.previousSibling, after=glue.nextSibling;
+  const head=before?.nodeType===3&&before.data.match(/\S+$/)?.[0];
+  if(head){before.data=before.data.slice(0,-head.length);glue.prepend(head)}
+  const tail=after?.nodeType===3&&after.data.match(/^[\uFEFF\u200B]*[^\s\uFEFF\u200B]+/)?.[0];
+  if(tail){after.data=after.data.slice(tail.length);glue.append(tail)}
+ }
+}
+// Long formulas may still wrap; short ones (with their glued characters) stay on one line.
+// Table cells are left alone: their width comes from the column fitting.
+function fitInlineMath(doc){
+ for(const glue of doc.querySelectorAll('.nn-math')){
+  glue.classList.remove('nn-nowrap');
+  if(glue.closest('td,th'))continue;
+  glue.classList.add('nn-nowrap');
+  const block=glue.parentElement.closest('p,li,summary,blockquote,div,h1,h2,h3,h4');
+  if(block&&glue.getBoundingClientRect().width>block.clientWidth*0.6)glue.classList.remove('nn-nowrap');
+ }
+}
 const normalize=p=>{const out=[];for(const x of p.split('/')){if(x==='..')out.pop();else if(x&&x!=='.')out.push(x)}return out.join('/')};
 const dataURL=file=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)});
 async function populate(input){
@@ -81,6 +107,7 @@ async function loadPage(){
   doc.head.appendChild(style);
  }
  const highlighted=highlightCode(doc);
+ glueInlineMath(doc);
  for(const e of doc.querySelectorAll('*'))for(const a of [...e.attributes])if(/^on/i.test(a.name)||a.name==='srcdoc')e.removeAttribute(a.name);
  // Exported HTML contains inline formatting and formulas; retain those styles.
  let missing=0;
@@ -129,15 +156,19 @@ function update(){
  :`.simple-table{width:100%;table-layout:fixed}.simple-table th,.simple-table td{min-width:0!important;width:auto!important;overflow-wrap:anywhere}`}
  img{height:auto;max-width:100%}
  .katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding-block:0.15em}
+ .nn-nowrap{white-space:nowrap}
+ :is(h1,h2,h3,h4)+.column-list{margin-top:0.5em}
  pre{white-space:pre-wrap;overflow-wrap:anywhere}
  ${codeStyles}
  ${$('ink').value==='black'?'body,body *:not(code,code *){color:#000!important}':''}
  @media print{body{margin:0!important}img{max-height:none}figure{break-inside:auto;page-break-inside:auto}
  html.paged body{width:${w-120}px;padding:0}
  html.paged .column-list,html.paged figure,html.paged tr{break-inside:avoid;page-break-inside:avoid}
- html.paged :is(h1,h2,h3,h4){break-after:avoid;page-break-after:avoid}
+ html.paged :is(h1,h2,h3,h4,summary){break-after:avoid;page-break-after:avoid}
+ html.paged :is(p,h1,h2,h3,h4,summary):has(+table){break-after:avoid;page-break-after:avoid}
  html.paged p{orphans:3;widows:3}html.paged thead{display:table-header-group}}
  `;
+ fitInlineMath(doc);
  const paged=$('layout').value==='paged';doc.documentElement.classList.toggle('paged',paged);
  // Fit mode keeps words whole. If a table is wider than the page, break only very long words
  // (links, identifiers); if that is not enough, let every cell of that table break words.
