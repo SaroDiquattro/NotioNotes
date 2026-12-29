@@ -54,7 +54,7 @@ Se il menu non viene riconosciuto (il percorso atteso è in inglese: ••• >
 
 I valori predefiniti (1200 px, 120%, pagine separate) sono pensati per Samsung Notes. Le tabelle mantengono la dimensione del testo originale.
 
-La dimensione del testo vale anche per i titoli, che restano sempre più grandi del testo. Anche i titoli di livello 4 (`####`) hanno una dimensione propria, tra il titolo 3 e il testo normale, invece di sembrare testo in grassetto.
+I titoli seguono la dimensione del testo e hanno le stesse proporzioni che vedi in Notion: rispetto al testo, il titolo della pagina è 2,5 volte più grande, il titolo 1 1,875, il titolo 2 1,5, il titolo 3 1,25 e il titolo 4 (`####`) 1,125.
 
 Nel formato a pagine separate un titolo, anche a scomparsa (toggle), resta sulla stessa pagina del contenuto che lo segue, e la frase che introduce una tabella resta con la tabella. Le formule nel testo non vanno a capo staccandosi dalla parentesi o dalla punteggiatura vicina; solo quelle molto lunghe possono ancora andare a capo.
 
